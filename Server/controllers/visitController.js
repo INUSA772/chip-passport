@@ -1,7 +1,31 @@
 const Visit = require('../models/Visit');
 const Patient = require('../models/Patient');
 const chipService = require('../services/chipService');
-const { buildHealthRecord } = require('../services/healthRecordService');
+
+// Builds the health summary that goes on the card
+function buildHealthRecord(patient, latestVisit = null) {
+  return {
+    nationalId: patient.nationalId,
+    fullName: patient.fullName,
+    dateOfBirth: patient.dateOfBirth
+      ? new Date(patient.dateOfBirth).toISOString().split('T')[0]
+      : null,
+    bloodType: patient.bloodType || '',
+    allergies: patient.allergies || '',
+    chronicConditions: patient.chronicConditions || '',
+    currentMedications: patient.currentMedications || '',
+    mostRecentVisit: latestVisit
+      ? {
+          date: latestVisit.visitDate
+            ? new Date(latestVisit.visitDate).toISOString().split('T')[0]
+            : null,
+          diagnosis: latestVisit.diagnosis || '',
+          treatmentNotes: latestVisit.treatmentNotes || '',
+        }
+      : null,
+    issuedAt: new Date().toISOString(),
+  };
+}
 
 async function recordVisit(req, res) {
   try {

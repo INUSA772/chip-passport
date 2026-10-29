@@ -1,14 +1,18 @@
 .sidebar {
   width: 220px;
+  box-sizing: border-box;
   flex-shrink: 0;
   background: linear-gradient(180deg, #123B5E 0%, #0D2F49 100%);
   color: #fff;
   display: flex;
   flex-direction: column;
   padding: 20px 14px;
-  min-height: 100vh;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 50;
 }
 
 .sidebar-top {
@@ -130,11 +134,11 @@
 @media (max-width: 860px) {
   .sidebar {
     width: 100%;
-    min-height: auto;
     height: auto;
+    overflow-y: visible;
     position: sticky;
     top: 0;
-    z-index: 50;
+    left: auto;
     padding: 12px 14px;
     flex-direction: column;
   }

@@ -3,13 +3,19 @@
   min-height: 100vh;
 }
 
+/* Leaves room for the fixed 220px sidebar */
 .page-content {
   flex: 1;
   min-width: 0;
+  margin-left: 220px;
 }
 
 @media (max-width: 860px) {
   .page-layout {
     flex-direction: column;
+  }
+
+  .page-content {
+    margin-left: 0;
   }
 }
