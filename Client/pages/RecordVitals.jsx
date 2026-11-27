@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { API_BASE_URL } from '../services/api';
 import PageLayout from '../components/PageLayout.jsx';
+import PatientStrip from '../components/PatientStrip.jsx';
 
 const emptyForm = {
   nationalId: '',
@@ -98,6 +100,13 @@ const styles = `
 }
 .rv-msg--error { background: #fdecec; color: #9b1c1c; }
 .rv-msg--ok { background: #e6f6f1; color: #0b6b58; }
+.rv-back {
+  display: inline-block;
+  margin-left: 10px;
+  font-weight: 700;
+  color: #0b6b58;
+  text-decoration: underline;
+}
 
 @media (max-width: 760px) {
   .rv-grid { grid-template-columns: repeat(2, 1fr); }
@@ -106,7 +115,12 @@ const styles = `
 `;
 
 function RecordVitals() {
-  const [form, setForm] = useState(emptyForm);
+  const [searchParams] = useSearchParams();
+  const [form, setForm] = useState({
+    ...emptyForm,
+    nationalId: searchParams.get('nationalId') || '',
+    complaint: searchParams.get('complaint') || '',
+  });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
@@ -150,7 +164,7 @@ function RecordVitals() {
       }
 
       setSuccess(
-        `Vitals recorded for ${data.patientName} (${form.nationalId.trim()}). Triage level: ${form.triageLevel}.`
+        `Vitals recorded for ${data.patientName} (${form.nationalId.trim()}). Triage level: ${form.triageLevel}. The patient is now waiting for the clinician.`
       );
       setForm(emptyForm);
     } catch (err) {
@@ -169,6 +183,8 @@ function RecordVitals() {
 
         <div className="rv-card">
           <form onSubmit={handleSubmit}>
+            <PatientStrip nationalId={form.nationalId} />
+
             <div className="rv-grid">
               {/* Row 1 */}
               <div className="rv-field">
@@ -311,7 +327,14 @@ function RecordVitals() {
             </div>
 
             {error && <div className="rv-msg rv-msg--error">{error}</div>}
-            {success && <div className="rv-msg rv-msg--ok">{success}</div>}
+            {success && (
+              <div className="rv-msg rv-msg--ok">
+                {success}
+                <Link to="/triage-queue" className="rv-back">
+                  Back to triage queue
+                </Link>
+              </div>
+            )}
 
             <div style={{ marginTop: 12, display: 'flex', justifyContent: 'flex-end' }}>
               <button type="submit" className="rv-save" disabled={loading}>

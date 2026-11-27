@@ -6,17 +6,19 @@ const dashboardItem = { to: '/dashboard', label: 'Dashboard' };
 const scanItem = { to: '/scan', label: 'Scan card' };
 const registerPatientItem = { to: '/register-patient', label: 'Register patient' };
 const generateCardItem = { to: '/generate-card', label: 'Generate card' };
+const checkInItem = { to: '/check-in', label: 'Check in patient' };
 const recordVisitItem = { to: '/record-visit', label: 'Record visit' };
 const recordVitalsItem = { to: '/record-vitals', label: 'Record vitals' };
 const myTriageItem = { to: '/my-triage-today', label: 'Patients I checked today' };
+const triageQueueItem = { to: '/triage-queue', label: 'Triage queue' };
 const waitingQueueItem = { to: '/waiting-queue', label: 'Waiting queue' };
 
 // Tabs for each role
 const navByRole = {
-  records_clerk: [dashboardItem, scanItem, registerPatientItem, generateCardItem],
-  nurse: [dashboardItem, scanItem, recordVitalsItem, myTriageItem],
-  clinician: [dashboardItem, waitingQueueItem, scanItem, recordVisitItem],
-  dentist: [dashboardItem, waitingQueueItem, scanItem, recordVisitItem],
+  records_clerk: [dashboardItem, checkInItem, registerPatientItem, generateCardItem, scanItem],
+  nurse: [dashboardItem, triageQueueItem, recordVitalsItem, myTriageItem, scanItem],
+  clinician: [dashboardItem, waitingQueueItem, recordVisitItem, scanItem],
+  dentist: [dashboardItem, waitingQueueItem, recordVisitItem, scanItem],
   it_admin: [
     dashboardItem,
     { to: '/register', label: 'Register staff' },
@@ -37,7 +39,7 @@ function Sidebar() {
   }
 
   function handleNavClick() {
-    setMenuOpen(false); 
+    setMenuOpen(false);
   }
 
   return (

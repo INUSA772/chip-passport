@@ -1,6 +1,7 @@
 const Vitals = require('../models/Vitals');
 const Visit = require('../models/Visit');
 const Patient = require('../models/Patient');
+const { advanceAfterVitals } = require('../services/encounterService');
 
 // Turn an optional form value into a number, or undefined if empty
 function toNumber(value) {
@@ -84,6 +85,19 @@ async function recordVitals(req, res) {
       triageLevel,
       notes: notes ? String(notes).trim() : '',
     });
+
+    // Move the patient along: waiting for triage -> waiting for clinician
+    try {
+      await advanceAfterVitals({
+        nationalId: String(nationalId).trim(),
+        staffId: req.staff.staffId,
+        triageLevel,
+        complaint: complaint ? String(complaint).trim() : '',
+        vitalsId: vitals._id,
+      });
+    } catch (encounterError) {
+      console.error('Encounter update after vitals failed:', encounterError);
+    }
 
     return res.status(201).json({
       message: 'Vitals recorded successfully.',

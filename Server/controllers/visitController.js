@@ -1,6 +1,7 @@
 const Visit = require('../models/Visit');
 const Patient = require('../models/Patient');
 const chipService = require('../services/chipService');
+const { completeAfterVisit } = require('../services/encounterService');
 
 // Builds the health summary that goes on the card
 function buildHealthRecord(patient, latestVisit = null) {
@@ -47,6 +48,17 @@ async function recordVisit(req, res) {
       diagnosis: diagnosis.trim(),
       treatmentNotes: treatmentNotes ? treatmentNotes.trim() : '',
     });
+
+    // Close the patient's visit in the queue
+    try {
+      await completeAfterVisit({
+        nationalId: nationalId.trim(),
+        staffId: req.staff.staffId,
+        visitId: visit._id,
+      });
+    } catch (encounterError) {
+      console.error('Encounter update after visit failed:', encounterError);
+    }
 
     // 2. Build full health summary and write to "chip" (QR)
     const healthRecordData = buildHealthRecord(patient, visit);

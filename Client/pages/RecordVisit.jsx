@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { API_BASE_URL } from '../services/api';
 import PageLayout from '../components/PageLayout.jsx';
 import ChipWriter from '../components/ChipWriter.jsx';
+import PatientStrip from '../components/PatientStrip.jsx';
 import { formatDate, ageFrom } from '../services/format';
 
 const styles = `
@@ -331,6 +332,9 @@ function RecordVisit() {
                     required
                   />
                 </div>
+
+                {/* Confirms who this ID belongs to before anything is saved */}
+                <PatientStrip nationalId={nationalId} />
 
                 <div className="rv2-field">
                   <label htmlFor="diagnosis">Diagnosis</label>
